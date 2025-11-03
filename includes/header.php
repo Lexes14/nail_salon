@@ -2,6 +2,8 @@
 
 ob_start(); // ✅ Start output buffering to prevent header errors
 session_start(); // ✅ Ensure session is started before any output
+date_default_timezone_set('Asia/Manila');
+
 
 require_once __DIR__ . '/../config/database.php';
 require_once __DIR__ . '/../config/functions.php';

@@ -27,6 +27,8 @@ if ($_SERVER['REQUEST_METHOD'] === 'POST') {
     $serviceId = (int)$_POST['service_id'];
     $appointmentDate = $_POST['appointment_date'];
     $appointmentTime = $_POST['appointment_time'];
+    $appointmentTime = date('H:i:s', strtotime($appointmentTime));
+
 
     // Validation
     if (empty($serviceId) || empty($appointmentDate) || empty($appointmentTime)) {

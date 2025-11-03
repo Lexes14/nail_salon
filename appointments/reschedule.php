@@ -145,9 +145,7 @@ for ($i = 1; $i <= 30; $i++) {
         </div>
     </div>
 </div>
-
 <script>
-const timeSlots = <?php echo json_encode(generateTimeSlots()); ?>;
 const currentAppointmentId = <?php echo $appointmentId; ?>;
 
 async function checkAvailability() {
@@ -173,13 +171,11 @@ async function checkAvailability() {
         
         timeSelect.innerHTML = '<option value="">Select time...</option>';
         
-        Object.entries(timeSlots).forEach(([time, display]) => {
-            if (data.available_slots.includes(time)) {
-                const option = document.createElement('option');
-                option.value = time;
-                option.textContent = display;
-                timeSelect.appendChild(option);
-            }
+        Object.entries(data.available_slots).forEach(([time, display]) => {
+            const option = document.createElement('option');
+            option.value = time;
+            option.textContent = display;
+            timeSelect.appendChild(option);
         });
         
         timeSelect.disabled = false;

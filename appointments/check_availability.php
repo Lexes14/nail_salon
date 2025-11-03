@@ -30,10 +30,10 @@ $bookedTimes = $stmt->fetchAll(PDO::FETCH_COLUMN);
 // Normalize booked times to match format (H:i:s)
 $bookedTimes = array_map(fn($t) => date('H:i:s', strtotime($t)), $bookedTimes);
 
-// Filter only available slots
-foreach (array_keys($allSlots) as $time) {
+// Filter only available slots - keep the key-value pairs
+foreach ($allSlots as $time => $label) {
     if (!in_array($time, $bookedTimes)) {
-        $availableSlots[] = $time;
+        $availableSlots[$time] = $label;
     }
 }
 
